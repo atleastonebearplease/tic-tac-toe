@@ -1,29 +1,12 @@
 //Start with some ways to make new objects.
-
-function Cell() {
-    let token = '';
-
-    function setToken(slotToken) {
-        token = slotToken;
-    }
-
-    function getToken() {
-        return token;
-    }
-
-    return {
-        setToken, 
-        getToken,
-    }
-}
-
 function GameBoard() {
+    let board = [];
+    
     _fillGameBoard();
-
 
     function slotIsFull(slotNumber) {
         if(_isValidSlot(slotNumber) ){
-            return board[slotNumber].getToken() !== ''; 
+            return board[slotNumber] !== ''; 
         }
     }
     
@@ -35,8 +18,8 @@ function GameBoard() {
         if(_isValidSlot(arraySlot) ){
 
             //check for valid token
-            if(token === '' || token === 'X' || token === 'O'){ 
-                board[slotNumber].setToken(token);
+            if(token === 'X' || token === 'O'){ 
+                board[slotNumber] = token;
             } 
             else {
                 throw new Error(`Invalid token: ${token}`);
@@ -46,36 +29,52 @@ function GameBoard() {
 
     function getSlotToken(slotNumber){
         if(_isValidSlot(slotNumber) ){
-            return board[slotNumber].getToken();
+            return board[slotNumber];
         }
     }
 
     function clearGameBoard() {
         board = [];
-        debugger;
         _fillGameBoard();
     }
 
     //=============PRIVATE===================
 
-    let board = [];
+    let winningCombos = [
+        [1, 2, 3],
+        [4, 5, 6],
+        [7, 8, 9],
+        [1, 5, 6],
+        [3, 5, 7],
+        [1, 4, 7],
+        [2, 5, 8],
+        [3, 6, 9]
+    ]
 
     function _isValidSlot(slot) {
         if(slot < 0 || slot > 8){
-            _invalidSlotError();
+            throw new Error(`Must be blank, X, or O. Invalid token: ${token}`);
         } else {
             return true;
         }
     }
 
-    function _invalidSlotError(){
-        throw new Error(`Must be blank, X, or O. Invalid token: ${token}`);
-    }
-
     function _fillGameBoard() {
         for(let i = 0; i<9; i++) {
-            board.push(Cell());
+            board.push('');
         }
+    }
+
+    function isWinningCombo(playerToken) {
+        for(let i = 0; i < winningCombos.length; i++) {
+            if(getSlotToken(winningCombos[i][0]) === playerToken &&
+               getSlotToken(winningCombos[i][1])=== playerToken &&
+               getSlotToken(winningCombos[i][2]) === playerToken) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     return {
@@ -83,7 +82,12 @@ function GameBoard() {
         setSlotToken,
         getSlotToken,
         clearGameBoard,
+        isWinningCombo,
     }
+
+}
+
+function TicTacToe() {
 
 }
 
@@ -95,6 +99,12 @@ board.clearGameBoard();
 console.log(board.getSlotToken(1));
 board.setSlotToken(1, 'O');
 console.log(board.getSlotToken(1));
+
+board.setSlotToken(1, 'O');
+board.setSlotToken(4, 'O');
+board.setSlotToken(7, 'O');
+
+console.log(board.isWinningCombo('O'));
 
 /*
 Psuedocode for game logic
