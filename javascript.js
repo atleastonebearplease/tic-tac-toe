@@ -4,8 +4,10 @@ function GameBoard() {
     _fillGameBoard();
 
     function slotIsFull(slotNumber) {
-        if(_isValidSlot(slotNumber) ){
-            return _board[slotNumber] !== ''; 
+        let arraySlot = slotNumber - 1;
+        
+        if(_isInRange(arraySlot) ){
+            return _board[arraySlot] !== ''; 
         }
     }
     
@@ -14,11 +16,11 @@ function GameBoard() {
         let arraySlot = slotNumber - 1;
 
         //check if this is a valid slot number
-        if(_isValidSlot(arraySlot) ){
+        if(_isInRange(arraySlot) ){
 
             //check for valid token
             if(token === 'X' || token === 'O'){ 
-                _board[slotNumber] = token;
+                _board[arraySlot] = token;
             } 
             else {
                 throw new Error(`Invalid token: ${token}`);
@@ -27,8 +29,11 @@ function GameBoard() {
     }
 
     function getSlotToken(slotNumber){
-        if(_isValidSlot(slotNumber) ){
-            return _board[slotNumber];
+        //Translate to array numbering
+        let arraySlot = slotNumber - 1;
+        
+        if(_isInRange(arraySlot) ){
+            return _board[arraySlot];
         }
     }
 
@@ -50,9 +55,9 @@ function GameBoard() {
         [3, 6, 9]
     ]
 
-    function _isValidSlot(slot) {
+    function _isInRange(slot) {
         if(slot < 0 || slot > 8){
-            throw new Error(`Must be blank, X, or O. Invalid token: ${token}`);
+            throw new Error(`Must be blank, X, or O. Invalid token: ${slot}`);
         } else {
             return true;
         }
@@ -86,9 +91,10 @@ function GameBoard() {
 
 }
 
-function Player(playerName = "Player") {
+function Player(playerName = "Player", playerToken = 'X') {
     let wins = 0;
     let name = playerName;
+    let token = playerToken;
 
     function win() {
         wins += 1;
@@ -102,38 +108,116 @@ function Player(playerName = "Player") {
         return name;
     }
 
+    function getToken() {
+        return token;
+    }
+
     return {
         win,
         getWins,
         getName,
+        getToken,
     }
 }
 
-function TicTacToe() {
+function View() {
+    function renderBoard(gameBoard){
+        let divider = "---------";
+        let row1 = `${gameBoard.getSlotToken(1)} | ${gameBoard.getSlotToken(2)} | ${gameBoard.getSlotToken(3)} |`;
+        let row2 = `${gameBoard.getSlotToken(4)} | ${gameBoard.getSlotToken(5)} | ${gameBoard.getSlotToken(6)} |`;
+        let row3 = `${gameBoard.getSlotToken(7)} | ${gameBoard.getSlotToken(8)} | ${gameBoard.getSlotToken(9)} |`;
 
+        console.log(row1);
+        console.log(divider);
+        console.log(row2);
+        console.log(divider);
+        console.log(row3);
+    }
+
+    function renderWinner(winnerString){
+        console.log(winnerString);
+    }
+
+
+    return {
+        renderBoard,
+        renderWinner,
+    }
 }
 
-let _board = GameBoard();
+const ticTacToe = (function() {
+    let player1 = Player("Alex", 'X');
+    let player2 = Player("Computer", 'O');
+    let winnerString = "";
 
-_board.setSlotToken(1, 'X');
-console.log(_board.getSlotToken(1));
-_board.clearGameBoard();
-console.log(_board.getSlotToken(1));
-_board.setSlotToken(1, 'O');
-console.log(_board.getSlotToken(1));
+    let currentPlayer = player1;
 
-_board.setSlotToken(1, 'O');
-_board.setSlotToken(4, 'O');
-_board.setSlotToken(7, 'O');
+    let gameBoard = GameBoard();
+    let view = View();
 
-console.log(_board.isWinningCombo('O'));
+    //Will take event eventually
+    function handleMove(slot) {
+        gameBoard.setSlotToken(slot, currentPlayer.getToken());
+
+        if(gameBoard.isWinningCombo(currentPlayer.getToken())){
+            winnerString = currentPlayer.getName();
+            currentPlayer.win();
+            winnerString = `${currentPlayer.getName()} has won the match!`;
+        }
+
+        if(currentPlayer === player1){
+            currentPlayer = player2;
+        } else {
+            currentPlayer = player1;
+        }
 
 
-let player1 = Player("Bob");
-player1.win();
-player1.win();
+        view.renderBoard(gameBoard);
+        view.renderWinner(winnerString);
+        console.log("\n\n");
 
-console.log(player1.getName() + " has won " + player1.getWins() + " time(s)");
+        //render game board
+        //show winner
+        //reset the game board for new match
+    }
+
+    function newMatch() {
+        gameBoard.clearGameBoard();
+        winnerString = "";
+        currentPlayer = player1;
+    }
+
+    function getCurrentPlayer(){
+        return currentPlayer.getName();
+    }
+
+    return {
+        handleMove,
+        newMatch,
+        getCurrentPlayer,
+    }
+})();
+
+ticTacToe.handleMove(1);
+console.log(ticTacToe.getCurrentPlayer());
+ticTacToe.handleMove(4);
+console.log(ticTacToe.getCurrentPlayer());
+ticTacToe.handleMove(2);
+console.log(ticTacToe.getCurrentPlayer());
+ticTacToe.handleMove(5);
+console.log(ticTacToe.getCurrentPlayer());
+ticTacToe.handleMove(3);
+console.log(ticTacToe.getCurrentPlayer());
+ticTacToe.newMatch();
+
+
+ticTacToe.handleMove(1);
+ticTacToe.handleMove(4);
+ticTacToe.handleMove(7);
+ticTacToe.handleMove(5);
+ticTacToe.handleMove(3);
+ticTacToe.handleMove(6);
+
 
 /*
 Psuedocode for game logic
