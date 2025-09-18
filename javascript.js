@@ -1,12 +1,11 @@
-//Start with some ways to make new objects.
 function GameBoard() {
-    let board = [];
+    let _board = [];
     
     _fillGameBoard();
 
     function slotIsFull(slotNumber) {
         if(_isValidSlot(slotNumber) ){
-            return board[slotNumber] !== ''; 
+            return _board[slotNumber] !== ''; 
         }
     }
     
@@ -19,7 +18,7 @@ function GameBoard() {
 
             //check for valid token
             if(token === 'X' || token === 'O'){ 
-                board[slotNumber] = token;
+                _board[slotNumber] = token;
             } 
             else {
                 throw new Error(`Invalid token: ${token}`);
@@ -29,12 +28,12 @@ function GameBoard() {
 
     function getSlotToken(slotNumber){
         if(_isValidSlot(slotNumber) ){
-            return board[slotNumber];
+            return _board[slotNumber];
         }
     }
 
     function clearGameBoard() {
-        board = [];
+        _board = [];
         _fillGameBoard();
     }
 
@@ -61,7 +60,7 @@ function GameBoard() {
 
     function _fillGameBoard() {
         for(let i = 0; i<9; i++) {
-            board.push('');
+            _board.push('');
         }
     }
 
@@ -87,30 +86,60 @@ function GameBoard() {
 
 }
 
+function Player(playerName = "Player") {
+    let wins = 0;
+    let name = playerName;
+
+    function win() {
+        wins += 1;
+    }
+
+    function getWins() {
+        return wins;
+    }
+
+    function getName() {
+        return name;
+    }
+
+    return {
+        win,
+        getWins,
+        getName,
+    }
+}
+
 function TicTacToe() {
 
 }
 
-let board = GameBoard();
+let _board = GameBoard();
 
-board.setSlotToken(1, 'X');
-console.log(board.getSlotToken(1));
-board.clearGameBoard();
-console.log(board.getSlotToken(1));
-board.setSlotToken(1, 'O');
-console.log(board.getSlotToken(1));
+_board.setSlotToken(1, 'X');
+console.log(_board.getSlotToken(1));
+_board.clearGameBoard();
+console.log(_board.getSlotToken(1));
+_board.setSlotToken(1, 'O');
+console.log(_board.getSlotToken(1));
 
-board.setSlotToken(1, 'O');
-board.setSlotToken(4, 'O');
-board.setSlotToken(7, 'O');
+_board.setSlotToken(1, 'O');
+_board.setSlotToken(4, 'O');
+_board.setSlotToken(7, 'O');
 
-console.log(board.isWinningCombo('O'));
+console.log(_board.isWinningCombo('O'));
+
+
+let player1 = Player("Bob");
+player1.win();
+player1.win();
+
+console.log(player1.getName() + " has won " + player1.getWins() + " time(s)");
 
 /*
 Psuedocode for game logic
 
-Initialize the game board with Cells()
-Render the game board, current player and token, and both player socres
+Initialize the game _board with Cells()
+Render the game _board, current player and token, and both player socres
 Upon click
     If the move is valid
         fill the slot
@@ -118,14 +147,14 @@ Upon click
             call player.win() (increase score)
             display the current player as the winner (again, alert for now, can change later)
         change to the next player
-        update the board (or just render the board entirely)
+        update the _board (or just render the _board entirely)
         show the next player to the players
     If the move is not valid (the spot is full)
         display an alert (may change later)
 
 Reset button on Click
-    clear the game board model
-    render the game board
+    clear the game _board model
+    render the game _board
     Don't touch the scores
 
 Possibly implement a log on the side using PubSub for fun
