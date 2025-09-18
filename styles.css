@@ -8,3 +8,43 @@
     box-sizing: border-box;
     font-family: "Ubuntu-Sans", sans-serif;
 }
+
+body {
+    width: 100vw;
+    height: 100vh;
+}
+
+.game-wrapper {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    height: 100vh;
+}
+
+.score-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    width: 450px;
+}
+
+.game-board {
+    display: grid;
+    grid-template-rows: repeat(3, 150px);
+    grid-template-columns: repeat(3, 150px);
+    gap: 1rem;
+    width: min-content;
+    height: min-content;
+    background-color: black;
+}
+
+.ticTacToeSlot {
+    background-color: magenta;
+}
+
+.new-match-button {
+    margin-top: 2rem;
+}

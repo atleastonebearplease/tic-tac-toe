@@ -160,9 +160,9 @@ const ticTacToe = (function() {
         gameBoard.setSlotToken(slot, currentPlayer.getToken());
 
         if(gameBoard.isWinningCombo(currentPlayer.getToken())){
-            winnerString = currentPlayer.getName();
             currentPlayer.win();
             winnerString = `${currentPlayer.getName()} has won the match!`;
+            view.renderWinner(winnerString);
         }
 
         if(currentPlayer === player1){
@@ -173,12 +173,7 @@ const ticTacToe = (function() {
 
 
         view.renderBoard(gameBoard);
-        view.renderWinner(winnerString);
         console.log("\n\n");
-
-        //render game board
-        //show winner
-        //reset the game board for new match
     }
 
     function newMatch() {
