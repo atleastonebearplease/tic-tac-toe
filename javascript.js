@@ -162,6 +162,7 @@ const ticTacToe = (function() {
     let view = View();
 
     let domBoard = document.querySelector('.game-board');
+    let newMatchButton = document.querySelector(".new-match-button");
 
     function handleMove(event) {
         if(event.target.matches(".ticTacToeSlot") ) {
@@ -196,7 +197,10 @@ const ticTacToe = (function() {
         gameBoard.clearGameBoard();
         winnerString = "";
         currentPlayer = player1;
+        view.renderBoard(gameBoard);
     }
+
+    newMatchButton.addEventListener('click', newMatch);
 
     function getCurrentPlayer(){
         return currentPlayer.getName();
