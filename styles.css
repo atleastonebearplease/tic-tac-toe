@@ -43,6 +43,10 @@ body {
 
 .ticTacToeSlot {
     background-color: magenta;
+    font-size: 7rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .new-match-button {
