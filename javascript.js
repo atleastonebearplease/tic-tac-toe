@@ -123,7 +123,10 @@ function Player(playerName = "Player", playerToken = 'X') {
 function View() {
     let domSlots = document.querySelectorAll(".ticTacToeSlot");
 
-    function renderBoard(gameBoard){
+    let score1 = document.querySelector('#first-player-score');
+    let score2 = document.querySelector('#second-player-score');
+
+    function renderBoard(gameBoard) {
         for(let i = 0; i < domSlots.length; i++) {
             domSlots[i].innerText = gameBoard.getSlotToken(i + 1);
         }
@@ -140,14 +143,20 @@ function View() {
         console.log(row3);
     }
 
-    function renderWinner(winnerString){
+    function renderWinner(winnerString) {
         console.log(winnerString);
+    }
+
+    function renderScores(player1Score, player2Score) {
+        score1.innerHTML = player1Score;
+        score2.innerHTML = player2Score;
     }
 
 
     return {
         renderBoard,
         renderWinner,
+        renderScores,
     }
 }
 
@@ -186,6 +195,7 @@ const ticTacToe = (function() {
 
 
                 view.renderBoard(gameBoard);
+                view.renderScores(player1.getWins(), player2.getWins());
                 console.log("\n\n");
             }
         }
