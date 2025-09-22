@@ -121,7 +121,13 @@ function Player(playerName = "Player", playerToken = 'X') {
 }
 
 function View() {
+    let domSlots = document.querySelectorAll(".ticTacToeSlot");
+
     function renderBoard(gameBoard){
+        for(let i = 0; i < domSlots.length; i++) {
+            domSlots[i].innerText = gameBoard.getSlotToken(i + 1);
+        }
+
         let divider = "---------";
         let row1 = `${gameBoard.getSlotToken(1)} | ${gameBoard.getSlotToken(2)} | ${gameBoard.getSlotToken(3)} |`;
         let row2 = `${gameBoard.getSlotToken(4)} | ${gameBoard.getSlotToken(5)} | ${gameBoard.getSlotToken(6)} |`;
@@ -155,26 +161,36 @@ const ticTacToe = (function() {
     let gameBoard = GameBoard();
     let view = View();
 
-    //Will take event eventually
-    function handleMove(slot) {
-        gameBoard.setSlotToken(slot, currentPlayer.getToken());
+    let domBoard = document.querySelector('.game-board');
 
-        if(gameBoard.isWinningCombo(currentPlayer.getToken())){
-            currentPlayer.win();
-            winnerString = `${currentPlayer.getName()} has won the match!`;
-            view.renderWinner(winnerString);
+    function handleMove(event) {
+        if(event.target.matches(".ticTacToeSlot") ) {
+
+            let slot = event.target.dataset.slot;
+
+            if(!gameBoard.slotIsFull(slot) ){
+                gameBoard.setSlotToken(slot, currentPlayer.getToken());
+
+                if(gameBoard.isWinningCombo(currentPlayer.getToken())){
+                    currentPlayer.win();
+                    winnerString = `${currentPlayer.getName()} has won the match!`;
+                    view.renderWinner(winnerString);
+                }
+
+                if(currentPlayer === player1){
+                    currentPlayer = player2;
+                } else {
+                    currentPlayer = player1;
+                }
+
+
+                view.renderBoard(gameBoard);
+                console.log("\n\n");
+            }
         }
-
-        if(currentPlayer === player1){
-            currentPlayer = player2;
-        } else {
-            currentPlayer = player1;
-        }
-
-
-        view.renderBoard(gameBoard);
-        console.log("\n\n");
     }
+
+    domBoard.addEventListener('click', handleMove);
 
     function newMatch() {
         gameBoard.clearGameBoard();
@@ -193,25 +209,7 @@ const ticTacToe = (function() {
     }
 })();
 
-ticTacToe.handleMove(1);
-console.log(ticTacToe.getCurrentPlayer());
-ticTacToe.handleMove(4);
-console.log(ticTacToe.getCurrentPlayer());
-ticTacToe.handleMove(2);
-console.log(ticTacToe.getCurrentPlayer());
-ticTacToe.handleMove(5);
-console.log(ticTacToe.getCurrentPlayer());
-ticTacToe.handleMove(3);
-console.log(ticTacToe.getCurrentPlayer());
-ticTacToe.newMatch();
 
-
-ticTacToe.handleMove(1);
-ticTacToe.handleMove(4);
-ticTacToe.handleMove(7);
-ticTacToe.handleMove(5);
-ticTacToe.handleMove(3);
-ticTacToe.handleMove(6);
 
 
 /*
