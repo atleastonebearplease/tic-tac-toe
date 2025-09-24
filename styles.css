@@ -42,7 +42,7 @@ body {
 }
 
 .ticTacToeSlot {
-    background-color: magenta;
+    background-color: antiquewhite;
     font-size: 7rem;
     display: flex;
     justify-content: center;

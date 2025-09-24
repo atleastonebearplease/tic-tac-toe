@@ -145,6 +145,7 @@ function View() {
         console.log(row3);
     }
 
+    //TODO: Update this function to display to the HTML that you put in
     function renderWinner(winnerString) {
         console.log(winnerString);
     }
