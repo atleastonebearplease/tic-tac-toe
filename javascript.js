@@ -128,6 +128,8 @@ function View() {
     let score1 = document.querySelector('#first-player-score');
     let score2 = document.querySelector('#second-player-score');
 
+    let winnerDisplay = document.querySelector('.winner-display');
+
     function renderBoard(gameBoard) {
         for(let i = 0; i < domSlots.length; i++) {
             domSlots[i].innerText = gameBoard.getSlotToken(i + 1);
@@ -145,9 +147,12 @@ function View() {
         console.log(row3);
     }
 
-    //TODO: Update this function to display to the HTML that you put in
     function renderWinner(winnerString) {
-        console.log(winnerString);
+        if(winnerString === ''){
+            winnerString = "No winner yet";
+        }
+
+        winnerDisplay.innerText = winnerString;
     }
 
     function renderScores(player1Score, player2Score) {
@@ -164,8 +169,8 @@ function View() {
 }
 
 const ticTacToe = (function() {
-    let player1 = Player("Alex", 'X');
-    let player2 = Player("Computer", 'O');
+    let player1 = Player("Player 1", 'X');
+    let player2 = Player("Player 2", 'O');
     let winnerString = "";
 
     let currentPlayer = player1;
@@ -175,6 +180,8 @@ const ticTacToe = (function() {
 
     let domBoard = document.querySelector('.game-board');
     let newMatchButton = document.querySelector(".new-match-button");
+
+    newMatch();
 
     function handleMove(event) {
         if(event.target.matches(".ticTacToeSlot") ) {
@@ -210,6 +217,7 @@ const ticTacToe = (function() {
         winnerString = "";
         currentPlayer = player1;
         view.renderBoard(gameBoard);
+        view.renderWinner(winnerString);
     }
 
     newMatchButton.addEventListener('click', newMatch);
